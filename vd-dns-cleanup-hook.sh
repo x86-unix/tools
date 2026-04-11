@@ -1,8 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-DOMAIN="x86-unix.com"
-API_KEY=$(cat /home/unixadmin/.env-valuedomain-key | tr -d '[:space:]')
+source "$HOME/.env-valuedomain-key"
+DOMAIN="$VALUEDOMAIN_DOMAIN"
+API_KEY="$VALUEDOMAIN_API_KEY"
 API_BASE="https://api.value-domain.com/v1/domains/${DOMAIN}/dns"
 
 RECORDS=$(curl -s -X GET "$API_BASE" -H "Authorization: Bearer ${API_KEY}" \

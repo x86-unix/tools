@@ -1,17 +1,17 @@
 #!/bin/bash
 set -euo pipefail
 
-DOMAIN="x86-unix.com"
-HOSTNAME="home"
-API_KEY_FILE="$HOME/.env-valuedomain-key"
-API_BASE="https://api.value-domain.com/v1/domains/${DOMAIN}/dns"
-
-# Load API key
-if [[ ! -f "$API_KEY_FILE" ]]; then
-  echo "ERROR: API key file not found: $API_KEY_FILE" >&2
+ENV_FILE="$HOME/.env-valuedomain-key"
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "ERROR: env file not found: $ENV_FILE" >&2
   exit 1
 fi
-API_KEY=$(cat "$API_KEY_FILE" | tr -d '[:space:]')
+source "$ENV_FILE"
+
+DOMAIN="$VALUEDOMAIN_DOMAIN"
+API_KEY="$VALUEDOMAIN_API_KEY"
+HOSTNAME="home"
+API_BASE="https://api.value-domain.com/v1/domains/${DOMAIN}/dns"
 
 # Get current global IP
 MY_IP=$(curl -s ifconfig.io | tr -d '[:space:]')

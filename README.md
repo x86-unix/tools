@@ -6,7 +6,7 @@ Value Domain DNS 管理ツール集。
 
 ### update-vd-dns.sh
 
-`home.x86-unix.com` のAレコードを現在のグローバルIPで自動更新するDDNSスクリプト。
+DDNSスクリプト。対象ホストのAレコードを現在のグローバルIPで自動更新する。
 
 - IPが変わっていなければスキップ
 - cron で1時間ごとに実行: `0 * * * * /home/unixadmin/tools/update-vd-dns.sh >> /home/unixadmin/tools/update-vd-dns.log 2>&1`
@@ -20,5 +20,10 @@ certbot の DNS-01 チャレンジ用フックスクリプト。Let's Encrypt SS
 
 ## 前提条件
 
-- Value Domain API キーを `/home/unixadmin/.env-valuedomain-key` に保存
 - `python3`, `curl` が必要
+- `/home/unixadmin/.env-valuedomain-key` に以下を設定:
+
+```
+VALUEDOMAIN_API_KEY=<your-api-key>
+VALUEDOMAIN_DOMAIN=<your-domain>
+```
